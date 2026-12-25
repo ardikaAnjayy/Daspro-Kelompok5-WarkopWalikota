@@ -97,6 +97,18 @@ Ardika Menambahkan Fungsi Validasi dan Pengurangan Stok
     return ardika_pesan
          
 
+Fathir Menambahkan Fungsi Diskon dan Biaya Admin
+def fatir_hitung_diskon_biaya(fatir_pesan, fatir_voucher):
+    fatir_subtotal = 0
+    fatir_minuman = 0
+    fatir_gelas = 0
+    for fatir_i in range(4):
+        fatir_harga = harga_menu[fatir_i] * fatir_pesan[fatir_i]
+        fatir_subtotal = fatir_subtotal + fatir_harga
+        if kategori_menu[fatir_i] == "Minuman Dingin":
+            fatir_minuman = fatir_minuman + fatir_harga
+            fatir_gelas = fatir_gelas + fatir_pesan[fatir_i]
+    
 
 
 
