@@ -140,7 +140,34 @@ Andra Menambahkan Cek Nim Voucher
 
     return True
 
-
+Fardhan Membuat Cetak Struk
+def fardhan_cetak_struk(fardhan_tanggal, fardhan_nama, fardhan_pesan, fardhan_hasil, fardhan_voucher):
+    fardhan_struk = "\n" + "=" * 46 + "\n"
+    fardhan_struk += "WARKOP WALIKOTA PALU".center(46) + "\n"
+    fardhan_struk += "=" * 46 + "\n"
+    fardhan_struk += "Tanggal   : " + fardhan_tanggal + "\n"
+    fardhan_struk += "Pelanggan : " + fardhan_nama + "\n"
+    fardhan_struk += "-" * 46 + "\n"
+    fardhan_struk += f"{'Menu':<26}{'Qty':>5}{'Jumlah':>15}\n"
+    fardhan_struk += "-" * 46 + "\n"
+    
+    for fardhan_i in range(4):
+        if fardhan_pesan[fardhan_i] > 0:
+            fardhan_harga = "Rp" + str(harga_menu[fardhan_i] * fardhan_pesan[fardhan_i])
+            fardhan_struk += f"{nama_menu[fardhan_i]:<26}{fardhan_pesan[fardhan_i]:>5}{fardhan_harga:>15}\n"
+ 
+    fardhan_struk += "-" * 46 + "\n"
+    fardhan_label = ["Subtotal", "Diskon", "Voucher", "Biaya Admin", "TOTAL BAYAR"]
+    fardhan_nilai = [fardhan_hasil[0], fardhan_hasil[1], fardhan_voucher, fardhan_hasil[2], fardhan_hasil[3]]
+    for fardhan_i in range(5):
+        if fardhan_i == 4:
+            fardhan_struk += "-" * 46 + "\n"
+        fardhan_rupiah = "Rp" + str(fardhan_nilai[fardhan_i])
+        fardhan_struk += f"{fardhan_label[fardhan_i]:<31}{fardhan_rupiah:>15}\n"
+    fardhan_struk += "=" * 46 + "\n"
+    print(fardhan_struk)
+    
+         
 
 
         
