@@ -173,7 +173,24 @@ Fardhan Membuat Fungsi Menyimpan Transaksi Ke File
     fardhan_file.write(fardhan_struk)
     fardhan_file.write("DATA|" + fardhan_tanggal + "|" + str(fardhan_hasil[3]) + "\n")
     fardhan_file.close()
+
+Fardhan Membuat Fungsi Tutup Kasir
+def fardhan_tutup_kasir(fardhan_tanggal):
+    fardhan_file = open(FILE_LAPORAN, "a")
+    fardhan_file.close()
+    fardhan_total = 0
     
+    fardhan_file = open(FILE_LAPORAN, "r")
+    for fardhan_baris in fardhan_file:
+        fardhan_data = fardhan_baris.strip().split("|")
+        if fardhan_data[0] == "DATA" and fardhan_data[1] == fardhan_tanggal:
+            fardhan_total = fardhan_total + int(fardhan_data[2])
+    fardhan_file.close()
+    
+    print("\n=== TUTUP KASIR ===")
+    print("Total Pendapatan Harian : Rp" + str(fardhan_total))
+    
+        
     
          
 
