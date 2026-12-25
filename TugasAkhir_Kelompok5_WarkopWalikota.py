@@ -128,7 +128,11 @@ Andra Membuat Fungsi Cek Panjang Voucher
 def andra_cek_voucher(andra_kode, andra_pelanggan):
     if len(andra_kode) != 8:
         return False
-    
+
+Andra Menambah Fungsi Cek Inisial Voucher
+  andra_inisial = NAMA_KETUA[0].upper() + andra_pelanggan[0].upper()
+    if andra_kode[0:2] != andra_inisial:
+        return False
 
 
 
