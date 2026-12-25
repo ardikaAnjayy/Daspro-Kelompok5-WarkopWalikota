@@ -122,6 +122,12 @@ Fathir Menambahkan Biaya Admin Kalau Total Di Bawah 50 Ribu
   fatir_total = fatir_total + fatir_admin
 
   return [fatir_subtotal, fatir_diskon, fatir_admin, fatir_total]
+
+
+Andra Membuat Fungsi Cek Panjang Voucher
+def andra_cek_voucher(andra_kode, andra_pelanggan):
+    if len(andra_kode) != 8:
+        return False
     
 
 
