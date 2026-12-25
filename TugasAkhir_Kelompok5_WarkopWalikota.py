@@ -45,7 +45,7 @@ def ardika_isi_stok():
         print("Harus angka")
 
 
-Ardika Menampilkan Daftar Menu Pesanan
+Ardika Menampilkan Fungsi Daftar Menu Pesanan
 def ardika_proses_pesanan():
     ardika_pesan = [0, 0, 0, 0]
     
@@ -62,19 +62,21 @@ def ardika_proses_pesanan():
         print("-" * 46)
         print("0   Selesai")
         
+
+Ardika Menambahkan Fungsi Validasi dan Pengurangan Stok
         ardika_kode = input("Pilih menu : ")
         if ardika_kode == "0":
             break
         if ardika_kode not in kode_menu:
             print("Menu tidak ada")
             continue
-        
+            
         ardika_no = kode_menu.index(ardika_kode)
         ardika_sisa = stok_menu[ardika_no] - ardika_pesan[ardika_no]
         if ardika_sisa == 0:
             print("Maaf, menu sudah habis")
             continue
-        
+            
         ardika_porsi = input("Jumlah porsi : ")
         if not ardika_porsi.isdigit():
             print("Harus angka")
@@ -82,6 +84,23 @@ def ardika_proses_pesanan():
             print("Stok tidak cukup, sisa", ardika_sisa)
         else:
             ardika_pesan[ardika_no] = ardika_pesan[ardika_no] + int(ardika_porsi)
+    
+     if sum(ardika_pesan) == 0:
+         return ardika_pesan
+         
+     ardika_yakin = input("Konfirmasi pesanan? (y/n) : ")
+     if ardika_yakin.lower() != "y":
+         return [0, 0, 0, 0]
+         
+     for ardika_i in range(4):
+         stok_menu[ardika_i] = stok_menu[ardika_i] - ardika_pesan[ardika_i]
+    return ardika_pesan
+         
+
+
+
+
+
         
 
     
