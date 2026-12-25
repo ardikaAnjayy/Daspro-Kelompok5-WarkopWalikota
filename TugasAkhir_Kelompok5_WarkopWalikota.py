@@ -113,6 +113,15 @@ Fathir Menambahkan Fitur Diskon 15% Kalau Lebih Dari 3 Gelas
  fatir_diskon = 0
     if fatir_gelas >= 3:
         fatir_diskon = fatir_minuman * 15 // 100
+
+Fathir Menambahkan Biaya Admin Kalau Total Di Bawah 50 Ribu
+  fatir_total = fatir_subtotal - fatir_diskon - fatir_voucher
+  fatir_admin = 0
+  if fatir_total < 50000:
+      fatir_admin = 2500
+  fatir_total = fatir_total + fatir_admin
+
+  return [fatir_subtotal, fatir_diskon, fatir_admin, fatir_total]
     
 
 
