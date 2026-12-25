@@ -166,6 +166,14 @@ def fardhan_cetak_struk(fardhan_tanggal, fardhan_nama, fardhan_pesan, fardhan_ha
         fardhan_struk += f"{fardhan_label[fardhan_i]:<31}{fardhan_rupiah:>15}\n"
     fardhan_struk += "=" * 46 + "\n"
     print(fardhan_struk)
+
+
+Fardhan Membuat Fungsi Menyimpan Transaksi Ke File
+    fardhan_file = open(FILE_LAPORAN, "a")
+    fardhan_file.write(fardhan_struk)
+    fardhan_file.write("DATA|" + fardhan_tanggal + "|" + str(fardhan_hasil[3]) + "\n")
+    fardhan_file.close()
+    
     
          
 
