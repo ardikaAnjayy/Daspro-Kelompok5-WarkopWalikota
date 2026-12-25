@@ -16,3 +16,17 @@ nama_menu = ["Kopi Susu Gula Aren", "Es Teh Tarik", "Pisang Epe Cokelat Keju", "
 kategori_menu = ["Minuman Dingin", "Minuman Dingin", "Makanan", "Makanan"]
 harga_menu = [15000, 12000, 18000, 10000]
 stok_menu = [10, 8, 5, 12]
+
+Ardika Membuat Fungsi Cek Stock
+def ardika_cek_stok();
+    print("\n" + "=" * 36)
+    print("STOK MENU".center(36))
+    print("=" * 36)
+    print(f"{'No':<4}{'Nama Menu':<26}{'Stok':>6}")
+    print("-" * 36)
+    for ardika_i in range(4):
+        print(f"{kode_menu[ardika_i]:<4}{nama_menu[ardika_i]:<26}{stok_menu[ardika_i]:>6}")
+    print("=" * 36)
+      
+  
+  
