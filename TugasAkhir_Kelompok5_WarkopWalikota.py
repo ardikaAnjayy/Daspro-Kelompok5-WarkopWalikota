@@ -131,8 +131,14 @@ def andra_cek_voucher(andra_kode, andra_pelanggan):
 
 Andra Menambah Fungsi Cek Inisial Voucher
   andra_inisial = NAMA_KETUA[0].upper() + andra_pelanggan[0].upper()
-    if andra_kode[0:2] != andra_inisial:
+  if andra_kode[0:2] != andra_inisial:
+      return False
+
+Andra Menambahkan Cek Nim Voucher
+ if andra_kode[2:6] != NIM_KETUA[-4:]:
         return False
+
+    return True
 
 
 
