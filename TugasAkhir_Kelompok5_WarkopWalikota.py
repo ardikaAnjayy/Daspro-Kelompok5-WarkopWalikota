@@ -27,6 +27,25 @@ def ardika_cek_stok();
     for ardika_i in range(4):
         print(f"{kode_menu[ardika_i]:<4}{nama_menu[ardika_i]:<26}{stok_menu[ardika_i]:>6}")
     print("=" * 36)
+
+
+Ardika Membuat Fungsi Isi Stock
+def ardika_isi_stok():
+    ardika_cek_stok()
+    ardika_kode = input("Isi stok menu nomor : ")
+    if ardika_kode not in kode_menu:
+        print("Menu tidak ada")
+        return
+    ardika_tambah = input("Tambah berapa porsi : ")
+    if ardika_tambah.isdigit():
+        ardika_no = kode_menu.index(ardika_kode)
+        stok_menu[ardika_no] = stok_menu[ardika_no] + int(ardika_tambah)
+        print("Stok berhasil ditambah")
+    else:
+        print("Harus angka")
+        
+    
+
       
   
   
