@@ -189,6 +189,52 @@ def fardhan_tutup_kasir(fardhan_tanggal):
     
     print("\n=== TUTUP KASIR ===")
     print("Total Pendapatan Harian : Rp" + str(fardhan_total))
+
+
+Andra Membuat Program Utama
+print("KASIR WARKOP WALIKOTA")
+tanggal = input("Tanggal hari ini : ")
+
+while True:
+    print("\n1. Transaksi Baru")
+    print("2. Cek Stok")
+    print("3. Isi Stok")
+    print("4. TUTUP KASIR")
+    pilihan = input("Pilih : ")
+    
+    if pilihan == "1":
+        nama = input("Nama pelanggan : ")
+        while nama == "":
+            nama = input("Nama tidak boleh kosong : ")
+            
+        pesanan = ardika_proses_pesanan()
+        if sum(pesanan) == 0:
+            print("Transaksi batal")
+            continue
+            
+        voucher = 0
+        kode = input("Kode voucher (enter kalau tidak ada) : ")
+        while kode != "":
+            if andra_cek_voucher(kode, nama):
+                voucher = 5000
+                print("Voucher berhasil dipakai")
+                break
+            print("Voucher salah")
+            kode = input("Kode voucher (enter kalau tidak ada) : ")
+            
+        hasil = fatir_hitung_diskon_biaya(pesanan, voucher)
+        fardhan_cetak_struk(tanggal, nama, pesanan, hasil, voucher)
+        
+    elif pilihan == "2":
+        ardika_cek_stok()
+    elif pilihan == "3":
+        ardika_isi_stock()
+    elif pilihan == "4":
+        fardhan_tutup_kasir(tanggal)
+        break
+    else:
+        print("Pilihan salah")
+    
     
         
     
