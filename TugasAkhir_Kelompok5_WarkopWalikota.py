@@ -108,6 +108,11 @@ def fatir_hitung_diskon_biaya(fatir_pesan, fatir_voucher):
         if kategori_menu[fatir_i] == "Minuman Dingin":
             fatir_minuman = fatir_minuman + fatir_harga
             fatir_gelas = fatir_gelas + fatir_pesan[fatir_i]
+
+Fathir Menambahkan Fitur Diskon 15% Kalau Lebih Dari 3 Gelas
+ fatir_diskon = 0
+    if fatir_gelas >= 3:
+        fatir_diskon = fatir_minuman * 15 // 100
     
 
 
